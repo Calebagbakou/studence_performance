@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Évaluation scolaire | Prédiction</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Évaluation scolaire, accueil">
+        <span class="brand-mark" aria-hidden="true">É</span>
+        <span>Évaluation<span class="brand-light"> scolaire</span></span>
+      </a>
+      <span class="header-note">Outil d’aide à l’analyse</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">PRÉVISION ACADÉMIQUE</p>
+        <h1 id="page-title">Estimez une note finale</h1>
+        <p class="intro-copy">Renseignez le profil de l’élève et son parcours. Notre modèle estimera sa note finale sur 20.</p>
+      </section>
+
+      <form id="formulaire" class="prediction-form">
+        <fieldset class="form-section">
+          <legend><span class="section-number">01</span> Profil de l’élève</legend>
+          <div class="field-grid">
+            <label>Âge <span class="field-hint">15 à 22 ans</span>
+              <input name="age" type="number" min="15" max="22" value="17" required>
+            </label>
+            <label>Sexe
+              <select name="sexe"><option value="F">Féminin</option><option value="M">Masculin</option></select>
+            </label>
+            <label>Taille de la famille
+              <select name="taille_famille"><option value="GT3">Plus de 3 personnes</option><option value="LE3">3 personnes ou moins</option></select>
+            </label>
+            <label>Parents cohabitent
+              <select name="parents_cohabitent"><option value="T">Oui, ils vivent ensemble</option><option value="A">Non, ils vivent séparément</option></select>
+            </label>
+            <label>Responsable légal
+              <select name="responsable_legal"><option value="mother">Mère</option><option value="father">Père</option><option value="other">Autre</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span class="section-number">02</span> Environnement familial</legend>
+          <div class="field-grid">
+            <label>Éducation de la mère <span class="field-hint">Niveau de 0 à 4</span>
+              <input name="education_mere" type="number" min="0" max="4" value="4" required>
+            </label>
+            <label>Éducation du père <span class="field-hint">Niveau de 0 à 4</span>
+              <input name="education_pere" type="number" min="0" max="4" value="3" required>
+            </label>
+            <label>Profession de la mère
+              <select name="profession_mere"><option value="at_home">Au foyer</option><option value="teacher">Enseignement</option><option value="health">Santé</option><option value="services">Services</option><option value="other">Autre</option></select>
+            </label>
+            <label>Profession du père
+              <select name="profession_pere"><option value="teacher">Enseignement</option><option value="at_home">Au foyer</option><option value="health">Santé</option><option value="services">Services</option><option value="other">Autre</option></select>
+            </label>
+            <label>Relations familiales <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="relations_familiales" type="number" min="1" max="5" value="4" required>
+            </label>
+            <label>Soutien familial
+              <select name="soutien_familial"><option value="yes">Oui</option><option value="no">Non</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span class="section-number">03</span> Parcours et habitudes d’étude</legend>
+          <div class="field-grid">
+            <label>Temps de trajet <span class="field-hint">Niveau de 1 à 4</span>
+              <input name="temps_trajet" type="number" min="1" max="4" value="1" required>
+            </label>
+            <label>Temps d’étude <span class="field-hint">Niveau de 1 à 4</span>
+              <input name="temps_etude" type="number" min="1" max="4" value="2" required>
+            </label>
+            <label>Échecs précédents <span class="field-hint">De 0 à 3</span>
+              <input name="echecs_precedents" type="number" min="0" max="3" value="0" required>
+            </label>
+            <label>Absences <span class="field-hint">Nombre d’absences</span>
+              <input name="absences" type="number" min="0" max="93" value="4" required>
+            </label>
+            <label>Note de la période 1 <span class="field-hint">Sur 20</span>
+              <input name="note_periode_1" type="number" min="0" max="20" value="14" required>
+            </label>
+            <label>Note de la période 2 <span class="field-hint">Sur 20</span>
+              <input name="note_periode_2" type="number" min="0" max="20" value="13" required>
+            </label>
+            <label>Soutien scolaire
+              <select name="soutien_scolaire"><option value="no">Non</option><option value="yes">Oui</option></select>
+            </label>
+            <label>Cours payants
+              <select name="cours_payants"><option value="no">Non</option><option value="yes">Oui</option></select>
+            </label>
+            <label>École maternelle
+              <select name="ecole_maternelle"><option value="yes">Oui</option><option value="no">Non</option></select>
+            </label>
+            <label>Souhaite faire des études supérieures
+              <select name="souhaite_etudes_superieures"><option value="yes">Oui</option><option value="no">Non</option></select>
+            </label>
+            <label>Accès à Internet
+              <select name="acces_internet"><option value="yes">Oui</option><option value="no">Non</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span class="section-number">04</span> Vie quotidienne et bien-être</legend>
+          <div class="field-grid">
+            <label>Activités extrascolaires
+              <select name="activites_extrascolaires"><option value="yes">Oui</option><option value="no">Non</option></select>
+            </label>
+            <label>Relation amoureuse
+              <select name="relation_amoureuse"><option value="no">Non</option><option value="yes">Oui</option></select>
+            </label>
+            <label>Temps libre <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="temps_libre" type="number" min="1" max="5" value="3" required>
+            </label>
+            <label>Sorties avec des amis <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="sorties_amis" type="number" min="1" max="5" value="3" required>
+            </label>
+            <label>Alcool en semaine <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="alcool_semaine" type="number" min="1" max="5" value="1" required>
+            </label>
+            <label>Alcool le week-end <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="alcool_weekend" type="number" min="1" max="5" value="1" required>
+            </label>
+            <label>Santé <span class="field-hint">Échelle de 1 à 5</span>
+              <input name="sante" type="number" min="1" max="5" value="4" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <p class="privacy-note">Les informations saisies sont utilisées uniquement pour cette estimation.</p>
+          <button type="submit">
+            <span>Calculer l’estimation</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <div id="resultat" class="result" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </main>
+
+    <footer class="site-footer">Estimation indicative — le résultat ne constitue pas une note officielle.</footer>
+  </div>
+</body>
+</html>
