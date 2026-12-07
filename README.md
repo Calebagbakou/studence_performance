@@ -34,14 +34,15 @@ python -m uvicorn app:app --reload
 
 L'API est disponible à `http://127.0.0.1:8000` et sa documentation interactive à `http://127.0.0.1:8000/docs`.
 
-Dans un deuxième terminal, servez l'interface web :
+Dans un deuxième terminal, depuis la racine du projet, servez l'interface web :
 
 ```powershell
-cd backend
 python -m http.server 5500
 ```
 
-Ouvrez ensuite `http://localhost:5500`. L'interface envoie les données du formulaire à l'API locale pour afficher une estimation.
+Ouvrez ensuite `http://localhost:5500`. L'interface envoie les données du formulaire à l'API locale pour afficher une estimation. La page est à la racine du dépôt et charge ses fichiers CSS et JavaScript depuis `backend/`.
+
+GitHub Pages peut publier l'interface statique, mais n'exécute pas l'API Python. Les prédictions ne fonctionneront donc pas sur le site publié tant que l'API n'est pas hébergée séparément et que l'adresse appelée par l'interface ainsi que la configuration CORS ne sont pas adaptées.
 
 ## Utiliser le notebook
 
@@ -49,9 +50,7 @@ Depuis la racine du projet, ouvrez `student.ipynb` dans VS Code ou Jupyter et ex
 
 L'API charge le modèle situé dans `backend/modele.pkl`. Si vous souhaitez utiliser le modèle que vous venez d'entraîner, copiez le fichier généré vers cet emplacement avant de redémarrer l'API :
 
-```powershell
-Copy-Item .\modele.pkl .\backend\modele.pkl -Force
-```
+
 
 ## À propos des deux fichiers CSV
 
